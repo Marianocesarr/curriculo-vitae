@@ -13,6 +13,45 @@ Currículo profissional de **Júlio César Cardoso Mariano**, Gestor de Negócio
 | **Download PDF** | [curriculo-julio-cesar.pdf](https://marianocesarr.github.io/curriculo-vitae/curriculo-julio-cesar.pdf) |
 | **Perfil GitHub** | [github.com/Marianocesarr](https://github.com/Marianocesarr) |
 
+## Compartilhar
+
+Copie e cole em WhatsApp, LinkedIn ou e-mail:
+
+**WhatsApp / mensagem geral**
+```
+Confira o currículo de Júlio César Cardoso Mariano — Gestor de Negócios Comerciais:
+https://marianocesarr.github.io/curriculo-vitae/
+```
+
+**LinkedIn**
+```
+Apresento meu currículo profissional como Gestor de Negócios Comerciais.
+Experiência em gestão comercial, negociação B2B e liderança de equipes.
+
+Acesse: https://marianocesarr.github.io/curriculo-vitae/
+PDF: https://marianocesarr.github.io/curriculo-vitae/curriculo-julio-cesar.pdf
+```
+
+**E-mail**
+```
+Assunto: Currículo — Júlio César Cardoso Mariano
+
+Olá,
+
+Segue meu currículo online:
+https://marianocesarr.github.io/curriculo-vitae/
+
+PDF para download:
+https://marianocesarr.github.io/curriculo-vitae/curriculo-julio-cesar.pdf
+
+Atenciosamente,
+Júlio César Cardoso Mariano
+(64) 99908-3447 | marianocesarr@hotmail.com
+Caldas Novas, GO
+```
+
+No site, use os botões **WhatsApp**, **LinkedIn**, **E-mail** e **Copiar link** no canto inferior esquerdo.
+
 ## Arquivos
 
 | Arquivo | Descrição |

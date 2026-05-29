@@ -360,29 +360,76 @@
       .no-print { display: none; }
     }
 
+    .print-btn:hover { background: var(--brown-dark); }
+
+    .share-panel {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 99;
+    }
+
+    .share-btn, .print-btn {
+      background: var(--brown-mid);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,.25);
+      transition: background .2s;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .share-btn:hover, .print-btn:hover { background: var(--brown-dark); }
+
+    .share-btn.copied { background: #2e7d32; }
+
     .print-btn {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: var(--brown-mid);
-      color: white;
-      border: none;
       padding: 12px 22px;
-      border-radius: 8px;
-      font-family: 'Montserrat', sans-serif;
       font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 16px rgba(0,0,0,.25);
-      z-index: 99;
-      transition: background .2s;
     }
-    .print-btn:hover { background: var(--brown-dark); }
+
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 24px;
+      background: #2e7d32;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all .3s;
+      z-index: 100;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
 
 <button class="print-btn no-print" onclick="window.print()">Salvar como PDF</button>
+
+<div class="share-panel no-print">
+  <button class="share-btn" onclick="shareWhatsApp()">WhatsApp</button>
+  <button class="share-btn" onclick="shareLinkedIn()">LinkedIn</button>
+  <button class="share-btn" onclick="shareEmail()">E-mail</button>
+  <button class="share-btn" id="copyBtn" onclick="copyLink()">Copiar link</button>
+</div>
+<div class="toast no-print" id="toast">Link copiado!</div>
 
 <div class="page">
 
@@ -600,5 +647,36 @@
   <div class="footer-url">marianocesarr@hotmail.com &nbsp;|&nbsp; Caldas Novas — GO</div>
 
 </div>
+
+<script>
+  const SITE_URL = 'https://marianocesarr.github.io/curriculo-vitae/';
+  const SHARE_TEXT = 'Confira o currículo de Júlio César Cardoso Mariano — Gestor de Negócios Comerciais: ' + SITE_URL;
+
+  function shareWhatsApp() {
+    window.open('https://wa.me/?text=' + encodeURIComponent(SHARE_TEXT), '_blank');
+  }
+
+  function shareLinkedIn() {
+    window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(SITE_URL), '_blank');
+  }
+
+  function shareEmail() {
+    const subject = encodeURIComponent('Currículo — Júlio César Cardoso Mariano');
+    const body = encodeURIComponent(
+      'Olá,\n\nSegue meu currículo online:\n' + SITE_URL +
+      '\n\nTambém disponível em PDF:\n' + SITE_URL + 'curriculo-julio-cesar.pdf' +
+      '\n\nAtenciosamente,\nJúlio César Cardoso Mariano\n(64) 99908-3447\nmarianocesarr@hotmail.com'
+    );
+    window.location.href = 'mailto:?subject=' + subject + '&body=' + body;
+  }
+
+  function copyLink() {
+    navigator.clipboard.writeText(SITE_URL).then(function () {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(function () { toast.classList.remove('show'); }, 2500);
+    });
+  }
+</script>
 </body>
 </html>
